@@ -18,7 +18,7 @@ class SeoTest extends TestCase
     }
 
     private const PATHS = ['/', '/services', '/services/custom-software', '/services/mobile-apps', '/services/saas-integrations',
-        '/products', '/products/gymivida', '/products/pharos', '/about', '/contact'];
+        '/products', '/products/gymivida', '/products/pharos', '/about', '/workplace', '/contact'];
 
     public static function pages(): array
     {

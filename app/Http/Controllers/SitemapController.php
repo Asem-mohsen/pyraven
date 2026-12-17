@@ -16,6 +16,7 @@ class SitemapController extends Controller
             ['products.index', []],
             ...Project::active()->pluck('slug')->map(fn ($slug) => ['products.show', ['project' => $slug]])->all(),
             ['about', []],
+            ['workplace', []],
             ['contact', []],
         ];
         $lastmod = date('Y-m-d', max(filemtime(lang_path('en/site.php')), filemtime(lang_path('ar/site.php')),

@@ -27,6 +27,7 @@ $pages = function () {
     Route::get('/products/{project:slug}', [ProductController::class, 'show'])->name('products.show');
 
     Route::view('/about', 'pages.about')->name('about');
+    Route::view('/workplace', 'pages.workplace')->name('workplace');
 
     Route::view('/contact', 'pages.contact')->name('contact');
     Route::post('/contact', [ContactController::class, 'store'])

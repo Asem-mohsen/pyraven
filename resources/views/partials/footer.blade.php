@@ -23,6 +23,7 @@
                         <li><a href="{{ lroute('products.show', $footerProject->slug) }}">{{ $footerProject->t('name') }}</a></li>
                     @endforeach
                     <li><a href="{{ lroute('about') }}">{{ __('site.nav.about') }}</a></li>
+                    <li><a href="{{ lroute('workplace') }}">{{ __('site.nav.workplace') }}</a></li>
                     <li><a href="{{ lroute('contact') }}">{{ __('site.nav.contact') }}</a></li>
                 </ul>
             </div>

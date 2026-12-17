@@ -15,6 +15,25 @@
     <section class="section">
         <div class="container split">
             <div data-reveal>
+                <p class="eyebrow">{{ __('site.about.mission_eyebrow') }}</p>
+                <h2 class="h2--sm">{{ __('site.about.mission_title') }}</h2>
+            </div>
+            <div class="detail-list">
+                @foreach (['mission', 'vision'] as $key)
+                    @php([$title, $text] = __("site.about.$key"))
+                    <article class="detail" data-reveal style="--d: {{ $loop->index * 0.06 }}s">
+                        <h3>{{ $title }}</h3>
+                        <p>{{ $text }}</p>
+                    </article>
+                @endforeach
+                <p data-reveal><a class="text-link" href="{{ lroute('workplace') }}">{{ __('site.about.workplace_link') }} <x-arrow /></a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container split">
+            <div data-reveal>
                 <p class="eyebrow">{{ __('site.about.drives_eyebrow') }}</p>
                 <h2 class="h2--sm">{{ __('site.about.drives_title') }}</h2>
             </div>

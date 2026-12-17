@@ -9,6 +9,7 @@
         'eyebrow' => __('site.workplace.eyebrow'),
         'title' => __('site.workplace.title_html'),
         'lead' => __('site.workplace.lead'),
+        'art' => 'partials.art-workplace',
     ])
 
     <section class="section">

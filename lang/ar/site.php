@@ -260,6 +260,7 @@ return [
         'fact_policy_value' => 'عن بُعد بالكامل',
         'fact_base' => 'مقرّ الشركة',
         'fact_questions' => 'للاستفسار',
+        'art_thread' => 'تحديث الفريق',
     ],
 
     'footer' => [

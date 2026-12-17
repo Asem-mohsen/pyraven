@@ -260,6 +260,7 @@ return [
         'fact_policy_value' => 'Remote only',
         'fact_base' => 'Company base',
         'fact_questions' => 'Questions',
+        'art_thread' => 'Team update',
     ],
 
     'footer' => [

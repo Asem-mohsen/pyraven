@@ -506,6 +506,18 @@ a.card:hover, .card--link:hover { border-color: var(--iris); transform: translat
 }
 .art-check { width: 10px; height: 6px; border-left: 2px solid var(--success); border-bottom: 2px solid var(--success); transform: rotate(-45deg) translateY(-2px); }
 
+/* Workplace: a remote team working in writing */
+.thread-msg { display: flex; align-items: flex-start; gap: 10px; padding: 10px; margin-bottom: 8px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 8px; }
+.thread-msg:last-child { margin-bottom: 0; }
+.thread-msg div { flex: 1; display: grid; gap: 7px; padding-top: 4px; }
+.thread-msg i { display: block; height: 6px; border-radius: 6px; background: #566481; width: 100%; }
+.thread-avatar { width: 22px; height: 22px; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--lilac), var(--iris)); }
+.thread-avatar--b { background: #566481; }
+.thread-avatar--c { background: var(--iris-strong); }
+.art-card--remote { top: -18px; inset-inline-end: -8px; width: 190px; transform: rotate(4deg); }
+.art-card--ways { bottom: -6px; inset-inline-start: -8px; width: 220px; transform: rotate(-5deg); }
+.art-pill--workplace { top: auto; bottom: 120px; inset-inline-start: auto; inset-inline-end: -4px; }
+
 /* ==========================================================================
    Arabic / RTL
    Arabic letters join, so letter-spacing must stay 0 and uppercase is meaningless.

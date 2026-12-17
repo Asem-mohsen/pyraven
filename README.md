@@ -14,7 +14,7 @@ Marketing site for **Pyraven Software Solutions** — Laravel 12 + Blade, hand-w
 | Pages / partials | `resources/views/pages/*`, `resources/views/partials/*` (header, footer, hero art, product card `project-feature`, per-product illustration `project-art/{slug}`, process, CTA, page hero) |
 | Design system | `public/assets/site/site.css` — tokens at the top (`--canvas #090E1B`, `--surface #121B2E`, `--surface-2 #17223A`, `--stroke #29344E`, `--iris #8177FF`, `--lilac #B6AFFF`, `--light #F7F8FC`); Space Grotesk headings, DM Sans body |
 | Behaviour | `public/assets/site/site.js` — mobile menu (aria-expanded, Esc, focus), sticky header, scroll reveal, double-submit guard. Site works without JS. |
-| Brand assets | `public/assets/img/brand/` — light lockup, stacked logo, mark, favicon, OG image. Source logo files in `public/assets/img/logo/`. |
+| Brand assets | `public/assets/img/brand/` — logo SVGs (on dark for the site, on light), Λ mark, favicons, OG image. Favicon and Apple touch icon also at the web root. |
 
 ## Arabic (RTL)
 

@@ -2,7 +2,7 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <img src="{{ asset('assets/img/brand/pyraven-lockup-light.png') }}" alt="{{ __('site.brand') }}" width="154" height="22" loading="lazy">
+                <img src="{{ asset('assets/img/brand/pyraven-logo-on-dark.svg') }}" alt="Pyraven" width="194" height="22" loading="lazy">
                 <p>{{ __('site.footer.about') }}</p>
             </div>
 

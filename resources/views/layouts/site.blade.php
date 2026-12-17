@@ -30,9 +30,9 @@
     @endif
     <meta name="theme-color" content="#090E1B">
 
-    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" href="{{ asset('assets/img/brand/favicon-32.png') }}" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="icon" href="{{ $v('favicon.ico') }}" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="{{ $v('assets/img/brand/favicon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ $v('apple-touch-icon.png') }}">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="{{ $siteName }}">
@@ -67,7 +67,7 @@
         'name' => __('site.legal_name'),
         'alternateName' => $siteName,
         'url' => url('/'),
-        'logo' => asset('assets/img/brand/pyraven-logo-light.png'),
+        'logo' => asset('assets/img/brand/pyraven-mark-iris-512.png'),
         'email' => config('app.email'),
         'telephone' => config('app.phone'),
         'address' => ['@type' => 'PostalAddress', 'addressLocality' => config('site.city'), 'addressCountry' => config('site.country_code')],

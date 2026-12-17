@@ -469,8 +469,8 @@ a.card:hover, .card--link:hover { border-color: var(--iris); transform: translat
 .art-mark {
   position: absolute; left: 50%; top: 50%; width: 150px; height: 108px; margin: -62px 0 0 -75px;
   background: linear-gradient(135deg, var(--lilac), var(--iris) 55%, #4b40d0);
-  -webkit-mask: url('../img/brand/pyraven-mark-light.png') center / contain no-repeat;
-  mask: url('../img/brand/pyraven-mark-light.png') center / contain no-repeat;
+  -webkit-mask: url('../img/brand/pyraven-mark-white.svg') center / contain no-repeat;
+  mask: url('../img/brand/pyraven-mark-white.svg') center / contain no-repeat;
   filter: drop-shadow(0 0 40px rgba(129, 119, 255, .55));
 }
 .art-card--studio { top: 18px; inset-inline-end: 0; width: 210px; transform: rotate(4deg); }

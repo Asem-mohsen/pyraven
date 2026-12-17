@@ -12,7 +12,7 @@
 <header class="site-header">
     <nav class="nav container" aria-label="{{ __('site.nav.label') }}">
         <a class="brand" href="{{ lroute('home') }}" aria-label="{{ __('site.nav.home_label') }}">
-            <img src="{{ asset('assets/img/brand/pyraven-lockup-light.png') }}" alt="{{ __('site.brand') }}" width="168" height="24">
+            <img src="{{ asset('assets/img/brand/pyraven-logo-on-dark.svg') }}" alt="Pyraven" width="211" height="24">
         </a>
 
         <button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false"

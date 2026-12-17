@@ -8,8 +8,9 @@
     $pageTitle = $yield('title', __('site.meta.default_title'));
     $pageDescription = $yield('description', __('site.meta.default_description'));
     $canonical = $yield('canonical', url()->current());
-    $ogImage = $yield('og_image', asset('assets/img/brand/og-image.jpg'));
-    $ogCustom = $ogImage !== asset('assets/img/brand/og-image.jpg');
+    $ogDefault = asset('assets/img/brand/og-image-1200x630.png');
+    $ogImage = $yield('og_image', $ogDefault);
+    $ogCustom = $ogImage !== $ogDefault;
     $v = fn ($path) => asset($path).'?v='.(@filemtime(public_path($path)) ?: '1');
     $indexable = trim($__env->yieldContent('robots', 'index, follow')) === 'index, follow';
 @endphp
@@ -46,6 +47,7 @@
         <meta property="og:image:height" content="630">
     @endunless
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ $ogImage }}">
 
     <meta name="google-site-verification" content="xOva911aDkod-0Qs6chbOTS3oTdPdB_edm9Tvtsj7Fo">
     <meta name="facebook-domain-verification" content="4qws42xbicnldfuzdg1ig32xvhz91v">

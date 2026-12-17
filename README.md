@@ -1,16 +1,17 @@
 # pyraven.com
 
-Marketing site for **Pyraven Software Solutions** — Laravel 12 + Blade, hand-written CSS/JS (no build step), Filament admin at `/admin` for contact inquiries and projects.
+Marketing site for **Pyraven Software Solutions** — Laravel 12 + Blade, hand-written CSS/JS (no build step), Filament admin at `/admin` for contact inquiries and products (projects).
 
 ## Structure
 
 | What | Where |
 |---|---|
 | Copy (all visible text, EN + AR) | `lang/en/site.php`, `lang/ar/site.php` — identical keys; keys ending `_html` hold trusted markup |
-| Structure (service slugs/order, Gymivida URLs, city) | `config/site.php`; email/phone/socials come from `.env` via `config/app.php` |
+| Products (`/products`, `/products/{slug}`, home page cards, footer, sitemap) | Database, edited in Filament → Projects / Products. Every text has English + Arabic fields (Arabic falls back to English); feature cards, specifications, story section, SEO, logo/cover/gallery (WebP copies generated on upload). `ProjectSeeder` holds the initial Gymivida and Pharos content and skips projects that already have content. |
+| Structure (service slugs/order, city) | `config/site.php`; email/phone/socials come from `.env` via `config/app.php` |
 | Routes | `routes/web.php` — each page is registered twice: English at the root (`/about`, name `about`) and Arabic under `/ar` (`/ar/about`, name `ar.about`). Use `lroute('about')` in views. Also `/sitemap.xml` (both languages + hreflang); `/mission`, `/vision` 301 → `/about` |
 | Layout & SEO head | `resources/views/layouts/site.blade.php` (pages set `@section('title')`, `description`, optional `robots`) |
-| Pages / partials | `resources/views/pages/*`, `resources/views/partials/*` (header, footer, hero art, Gymivida feature, process, CTA, page hero) |
+| Pages / partials | `resources/views/pages/*`, `resources/views/partials/*` (header, footer, hero art, product card `project-feature`, per-product illustration `project-art/{slug}`, process, CTA, page hero) |
 | Design system | `public/assets/site/site.css` — tokens at the top (`--canvas #090E1B`, `--surface #121B2E`, `--surface-2 #17223A`, `--stroke #29344E`, `--iris #8177FF`, `--lilac #B6AFFF`, `--light #F7F8FC`); Space Grotesk headings, DM Sans body |
 | Behaviour | `public/assets/site/site.js` — mobile menu (aria-expanded, Esc, focus), sticky header, scroll reveal, double-submit guard. Site works without JS. |
 | Brand assets | `public/assets/img/brand/` — light lockup, stacked logo, mark, favicon, OG image. Source logo files in `public/assets/img/logo/`. |
@@ -72,5 +73,5 @@ Checked against `homepage_preview.png` / `index-2.html` on 20 Nov 2026:
 - Arabic copy was written in-house (Modern Standard Arabic) — have a native speaker review `lang/ar/site.php` before promoting it.
 - Legal pages (privacy policy, terms) for the footer — need approved text.
 - Founder, registration number and address on `/about` — add only after confirming with company records.
-- Real Gymivida screenshots — replace the illustrative mock-up in `partials/gymivida-feature.blade.php`.
+- Real Gymivida screenshots — upload a cover image in the admin to replace the illustration in `partials/project-art/gymivida.blade.php`.
 - SMTP credentials so inquiries are actually delivered (see Configuration).

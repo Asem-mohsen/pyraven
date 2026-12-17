@@ -2,13 +2,23 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\ProjectSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class SeoTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(ProjectSeeder::class);
+    }
+
     private const PATHS = ['/', '/services', '/services/custom-software', '/services/mobile-apps', '/services/saas-integrations',
-        '/products', '/products/gymivida', '/about', '/contact'];
+        '/products', '/products/gymivida', '/products/pharos', '/about', '/contact'];
 
     public static function pages(): array
     {

@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
+use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,15 +14,17 @@ use Illuminate\Support\Facades\Route;
 | Use lroute('about') in views to get the URL for the current locale.
 */
 $pages = function () {
-    Route::view('/', 'pages.home')->name('home');
+    Route::get('/', fn () => view('pages.home', [
+        'projects' => Project::active()->where('is_featured', true)->with('media')->get(),
+    ]))->name('home');
 
     Route::view('/services', 'pages.services.index')->name('services.index');
     Route::get('/services/{slug}', function (string $slug) {
         return view('pages.services.show', ['slug' => $slug]);
     })->whereIn('slug', config('site.services'))->name('services.show');
 
-    Route::view('/products', 'pages.products.index')->name('products.index');
-    Route::view('/products/gymivida', 'pages.products.gymivida')->name('products.gymivida');
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+    Route::get('/products/{project:slug}', [ProductController::class, 'show'])->name('products.show');
 
     Route::view('/about', 'pages.about')->name('about');
 

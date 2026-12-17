@@ -19,7 +19,9 @@
                 <h2>{{ __('site.footer.company') }}</h2>
                 <ul>
                     <li><a href="{{ lroute('products.index') }}">{{ __('site.nav.products') }}</a></li>
-                    <li><a href="{{ lroute('products.gymivida') }}">Gymivida</a></li>
+                    @foreach (rescue(fn () => \App\Models\Project::active()->get(['id', 'slug', 'name']), collect(), false) as $footerProject)
+                        <li><a href="{{ lroute('products.show', $footerProject->slug) }}">{{ $footerProject->t('name') }}</a></li>
+                    @endforeach
                     <li><a href="{{ lroute('about') }}">{{ __('site.nav.about') }}</a></li>
                     <li><a href="{{ lroute('contact') }}">{{ __('site.nav.contact') }}</a></li>
                 </ul>

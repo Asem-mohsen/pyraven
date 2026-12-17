@@ -62,7 +62,11 @@
                 </div>
                 <p>{{ __('site.home.products_text') }}</p>
             </div>
-            @include('partials.gymivida-feature')
+            <div class="feature-stack">
+                @foreach ($projects as $project)
+                    @include('partials.project-feature')
+                @endforeach
+            </div>
         </div>
     </section>
 

@@ -3,6 +3,10 @@
     $defaultSubject = in_array($preset, config('site.services'), true)
         ? __('site.services_page.subject_suffix', ['service' => __("site.services.$preset.title")])
         : '';
+    if ($defaultSubject === '' && is_string(request('product'))
+        && ($product = \App\Models\Project::active()->where('slug', request('product'))->first())) {
+        $defaultSubject = __('site.products_page.subject', ['name' => $product->t('name')]);
+    }
     $invalid = fn ($field) => $errors->has($field) ? 'aria-invalid=true aria-describedby='.$field.'-error' : '';
     $opt = '<span class="opt">'.e(__('site.contact.optional')).'</span>';
 @endphp

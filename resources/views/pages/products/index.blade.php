@@ -13,7 +13,13 @@
 
     <section class="section">
         <div class="container">
-            @include('partials.gymivida-feature')
+            <div class="feature-stack">
+                @forelse ($projects as $project)
+                    @include('partials.project-feature', ['headingTag' => 'h2'])
+                @empty
+                    <p class="lead" data-reveal>{{ __('site.products_page.empty') }}</p>
+                @endforelse
+            </div>
         </div>
     </section>
 

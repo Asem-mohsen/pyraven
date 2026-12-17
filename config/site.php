@@ -18,7 +18,4 @@ return [
 
     'city' => 'Cairo',
     'country_code' => 'EG',
-
-    'gymivida_url' => 'https://gymivida.com/en',
-    'gymivida_url_ar' => 'https://gymivida.com/ar',
 ];

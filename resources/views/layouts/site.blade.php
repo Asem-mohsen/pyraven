@@ -76,6 +76,7 @@
         'sameAs' => array_values(array_filter(config('app.social_media', []))),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
     </script>
+    @include('partials.analytics')
     @stack('head')
 </head>
 <body>

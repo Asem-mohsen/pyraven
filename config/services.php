@@ -23,6 +23,10 @@ return [
         'secret' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    'google_analytics' => [
+        'measurement_id' => env('GA_MEASUREMENT_ID'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_KEY'),
     ],

@@ -29,8 +29,19 @@ class Localization
         return route(self::name($name, $locale), $parameters);
     }
 
-    /** The current page in another locale; falls back to that locale's home page. */
-    public static function switchUrl(string $locale): string
+    /**
+     * The current page in another locale; falls back to that locale's home page.
+     * $keepQuery carries the query string (UTMs, gclid) over — for the visible switch link, not hreflang.
+     */
+    public static function switchUrl(string $locale, bool $keepQuery = false): string
+    {
+        $url = self::switchTarget($locale);
+        $query = $keepQuery ? request()->getQueryString() : null;
+
+        return $query ? $url.(str_contains($url, '?') ? '&' : '?').$query : $url;
+    }
+
+    private static function switchTarget(string $locale): string
     {
         $current = Route::current();
         $name = $current?->getName();

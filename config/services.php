@@ -25,6 +25,13 @@ return [
 
     'google_analytics' => [
         'measurement_id' => env('GA_MEASUREMENT_ID'),
+        // Sends the lead's email as user_data (hashed by Google). Keep off until the privacy policy covers it.
+        'enhanced_conversions' => env('GA_ENHANCED_CONVERSIONS', false),
+    ],
+
+    'google_tag_manager' => [
+        // When set, GTM replaces the direct gtag.js load; GA4/Ads/Meta tags then live in the container.
+        'container_id' => env('GTM_CONTAINER_ID'),
     ],
 
     'resend' => [

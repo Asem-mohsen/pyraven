@@ -23,6 +23,7 @@ class ContactController extends Controller
         }
 
         return redirect()->to(lroute('contact'))
-            ->with('success', __('site.contact.success', ['name' => $inquiry->name, 'email' => $inquiry->email]));
+            ->with('success', __('site.contact.success', ['name' => $inquiry->name, 'email' => $inquiry->email]))
+            ->with('analytics_lead', ['form_name' => 'contact', 'email' => $inquiry->email]);
     }
 }

@@ -60,6 +60,43 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  // Cookie consent (only rendered when analytics is on; see partials/analytics)
+  var consent = document.getElementById('consent');
+  if (consent && window.pyConsent) {
+    if (!window.pyConsent.get()) consent.hidden = false;
+    consent.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-consent]');
+      if (!btn) return;
+      window.pyConsent.set(btn.dataset.consent);
+      consent.hidden = true;
+    });
+    document.querySelectorAll('[data-consent-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        consent.hidden = false;
+        var first = consent.querySelector('[data-consent]');
+        if (first) first.focus();
+      });
+    });
+  }
+
+  // Analytics: contact clicks (email, phone, "Let's talk" style links to the contact page)
+  if (window.pyTrack) {
+    var contactPath = /\/(ar\/)?contact\/?$/;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      var href = a.getAttribute('href');
+      var where = a.closest('.site-header') ? 'header' : a.closest('.site-footer') ? 'footer' : 'page';
+      var params = { link_location: where, page_language: document.documentElement.lang };
+      if (href.indexOf('mailto:') === 0) window.pyTrack('click_email', params);
+      else if (href.indexOf('tel:') === 0) window.pyTrack('click_phone', params);
+      else if (a.pathname && a.host === location.host && contactPath.test(a.pathname) && !contactPath.test(location.pathname)) {
+        params.link_text = (a.textContent || '').trim().slice(0, 100);
+        window.pyTrack('contact_cta_click', params);
+      }
+    });
+  }
+
   // Contact form: prevent double submits
   document.querySelectorAll('form[data-once]').forEach(function (form) {
     form.addEventListener('submit', function () {

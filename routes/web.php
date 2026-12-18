@@ -28,6 +28,7 @@ $pages = function () {
 
     Route::view('/about', 'pages.about')->name('about');
     Route::view('/workplace', 'pages.workplace')->name('workplace');
+    Route::view('/privacy-policy', 'pages.privacy')->name('privacy');
 
     Route::view('/contact', 'pages.contact')->name('contact');
     Route::post('/contact', [ContactController::class, 'store'])

@@ -31,6 +31,8 @@ return [
         'contact_description' => 'Tell Pyraven what you are building. Send a project inquiry, email info@pyraven.com, or call us.',
         'not_found_title' => 'Page not found | Pyraven',
         'too_many_title' => 'Too many requests | Pyraven',
+        'privacy_title' => 'Privacy policy | Pyraven',
+        'privacy_description' => 'How Pyraven Software Solutions collects, uses and protects personal data on pyraven.com: the contact form, cookies, Google Analytics and advertising.',
     ],
 
     'nav' => [
@@ -105,6 +107,7 @@ return [
         'discuss' => 'Discuss your project',
         'more' => 'More expertise',
         'subject_suffix' => ':service project',
+        'art_pill' => 'Design + engineering',
     ],
 
     'services' => [
@@ -268,6 +271,94 @@ return [
         'expertise' => 'Expertise',
         'company' => 'Company',
         'touch' => 'Get in touch',
+    ],
+
+    'consent' => [
+        'label' => 'Cookie preferences',
+        'text' => 'We use cookies to understand how people use this site, and to measure and personalise our ads on Google and other platforms. Accept to allow this. If you decline, we only use the cookies the site needs to work.',
+        'accept' => 'Accept',
+        'decline' => 'Decline',
+        'privacy' => 'Privacy policy',
+        'settings' => 'Cookie settings',
+    ],
+
+    'privacy' => [
+        'nav' => 'Privacy policy',
+        'toc' => 'On this page',
+        'eyebrow' => 'Legal',
+        'title_html' => 'Privacy <span class="accent">policy</span>',
+        'lead' => 'What personal data pyraven.com collects, why, who we share it with, and the choices you have.',
+        'updated' => 'Last updated: 18 December 2026',
+        'sections' => [
+            ['Who we are', [
+                'This website, pyraven.com, is run by Pyraven Software Solutions, a software engineering studio based in Cairo, Egypt ("Pyraven", "we", "us"). We decide how the personal data described here is used. This policy covers this website only. Software we build for clients, and our own products such as Gymivida, have their own privacy policies.',
+            ]],
+            ['What we collect', [
+                'When you send the contact form: your name, email address, phone number (optional), subject (optional) and message.',
+                'When you visit: technical data that every web request carries, such as your IP address, browser and device type, the pages you open and the time. Our server keeps this in its logs to run and secure the site.',
+                'If you accept cookies: data about how you use the site and which ad or link brought you here, collected through Google Analytics and our advertising tags (see below).',
+                'We do not ask for sensitive data. Please do not include it in your message.',
+            ]],
+            ['How we use it, and why', [], [
+                'To reply to your inquiry and discuss the work you asked about. We need this to act on your request.',
+                'To block spam and abuse of the contact form and the site. This is our legitimate interest in keeping the site safe.',
+                'To measure how the site is used and how well our ads work, and to show our ads to people who visited us. We only do this with your consent.',
+            ]],
+            ['Analytics and advertising', [
+                'We use Google Analytics 4 to understand how visitors use the site, and advertising platforms such as Google Ads (and possibly Meta, LinkedIn or others in future) to measure our campaigns. These tags only use cookies after you click "Accept" in the cookie banner.',
+                'Until you choose, and if you decline, we use Google Consent Mode: Google receives limited signals without cookies (for example, that a page was viewed), which it uses to estimate visits and conversions without identifying you.',
+                'If you accept cookies and send the contact form, we may share your email address with Google in a hashed (scrambled) form, so Google can tell us whether an ad led to your inquiry. Google does not receive your message.',
+                'You can change your choice at any time with "Cookie settings" at the bottom of every page.',
+            ]],
+            ['Who we share it with', [
+                'We do not sell your personal data. We share it only with service providers that help us run the site, under their own terms and only for that purpose:',
+            ], [
+                'Our web hosting provider, which stores the site and its database.',
+                'Our email provider, which delivers contact form messages to our inbox.',
+                'Cloudflare (Turnstile), which checks that form submissions come from a person and not a bot.',
+                'Google (Analytics, Ads and Fonts), and other advertising platforms, as described above.',
+                'Authorities, when the law requires it.',
+            ]],
+            ['International transfers', [
+                'Some of these providers process data outside Egypt, for example in the European Union or the United States. Where that happens, we rely on the safeguards those providers offer, such as standard contractual clauses.',
+            ]],
+            ['How long we keep it', [], [
+                'Contact form messages: for as long as we need them to handle your inquiry and any work that follows, and then we delete them. You can ask us to delete yours sooner.',
+                'Server logs: a short time, for security only.',
+                'Google Analytics data: up to 14 months.',
+                'Your cookie choice: about 13 months, after which we ask again.',
+            ]],
+            ['Your rights', [
+                'Depending on where you live, you can ask to see the personal data we hold about you, correct it, delete it, limit or object to how we use it, or receive a copy. You can withdraw your consent to cookies at any time. To make a request, email us at the address below. We reply within 30 days.',
+                'If you are in the European Union or the United Kingdom, you can also complain to your local data protection authority.',
+            ]],
+            ['Children', [
+                'This site is for businesses and is not aimed at children under 16. We do not knowingly collect their data.',
+            ]],
+            ['Changes to this policy', [
+                'We update this policy when our practices change. The date at the top shows the latest version.',
+            ]],
+        ],
+        'cookies_title' => 'Cookies and similar storage',
+        'cookies_head' => ['Name', 'Purpose', 'Kept for', 'Set when'],
+        'cookies' => [
+            ['pyraven-session, XSRF-TOKEN', 'Keep the site working and protect forms against forgery', '2 hours', 'Always (needed)'],
+            ['py_consent (browser storage)', 'Remembers your cookie choice', 'About 13 months', 'When you choose'],
+            ['_ga, _ga_*', 'Google Analytics: tells visits apart and measures use', 'Up to 2 years', 'Only after you accept'],
+            ['_gcl_*', 'Google Ads: links a visit to the ad that brought you', '90 days', 'Only after you accept'],
+            ['Cloudflare Turnstile', 'Checks the contact form is sent by a person', 'Short-lived', 'When you use the contact form'],
+        ],
+        'contact_title' => 'Contact us about privacy',
+        'contact_text' => 'Questions or requests about your data:',
+        'art_needed' => 'Needed',
+        'art_analytics' => 'Analytics',
+        'art_ads' => 'Ads',
+        'art_sell' => 'Your data',
+        'art_sell_value' => 'Never sold',
+        'art_rights' => 'Your rights',
+        'art_access' => 'See a copy',
+        'art_delete' => 'Ask us to delete',
+        'art_pill' => 'Consent first',
     ],
 
     'art' => [

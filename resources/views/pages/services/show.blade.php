@@ -13,6 +13,7 @@
         'eyebrow' => $number.' / '.$service['verb'],
         'title' => e($service['title']),
         'lead' => $service['intro'],
+        'art' => 'partials.art-service',
     ])
 
     <section class="section">

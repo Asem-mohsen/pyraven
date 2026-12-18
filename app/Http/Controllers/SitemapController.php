@@ -18,6 +18,7 @@ class SitemapController extends Controller
             ['about', []],
             ['workplace', []],
             ['contact', []],
+            ['privacy', []],
         ];
         $lastmod = date('Y-m-d', max(filemtime(lang_path('en/site.php')), filemtime(lang_path('ar/site.php')),
             Project::max('updated_at') ? strtotime(Project::max('updated_at')) : 0));

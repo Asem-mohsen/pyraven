@@ -18,7 +18,7 @@ class SeoTest extends TestCase
     }
 
     private const PATHS = ['/', '/services', '/services/custom-software', '/services/mobile-apps', '/services/saas-integrations',
-        '/products', '/products/gymivida', '/products/pharos', '/about', '/workplace', '/contact'];
+        '/products', '/products/gymivida', '/products/pharos', '/about', '/workplace', '/contact', '/privacy-policy'];
 
     public static function pages(): array
     {
@@ -46,7 +46,7 @@ class SeoTest extends TestCase
         $this->assertStringContainsString('hreflang="x-default"', $html);
         $this->assertStringContainsString('application/ld+json', $html);
         $this->assertStringNotContainsString('&amp;amp;', $html);
-        $this->assertStringNotContainsString('site.', strip_tags($html), "$url shows an untranslated key");
+        $this->assertDoesNotMatchRegularExpression('/\bsite\.[a-z_]/', strip_tags($html), "$url shows an untranslated key");
     }
 
     public function test_arabic_pages_contain_arabic_and_link_back_to_english(): void

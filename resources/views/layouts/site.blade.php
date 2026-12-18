@@ -90,6 +90,8 @@
 
     @include('partials.footer')
 
+    @include('partials.consent-banner')
+
     <script src="{{ $v('assets/site/site.js') }}" defer></script>
     @stack('scripts')
 </body>

@@ -9,6 +9,7 @@
         'eyebrow' => __('site.services_page.eyebrow'),
         'title' => __('site.services_page.title_html'),
         'lead' => __('site.services_page.lead'),
+        'art' => 'partials.art-services',
     ])
 
     <section class="section">

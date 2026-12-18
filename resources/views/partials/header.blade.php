@@ -25,7 +25,7 @@
             @foreach ($links as [$label, $href, $pattern])
                 <a href="{{ $href }}" @if ($pattern && Localization::is($pattern)) aria-current="page" @endif>{{ $label }}</a>
             @endforeach
-            <a class="lang-switch" href="{{ Localization::switchUrl($other) }}" hreflang="{{ $other }}" lang="{{ $other }}" title="{{ __('site.nav.switch_title') }}">{{ __('site.nav.switch_label') }}</a>
+            <a class="lang-switch" href="{{ Localization::switchUrl($other, true) }}" hreflang="{{ $other }}" lang="{{ $other }}" title="{{ __('site.nav.switch_title') }}">{{ __('site.nav.switch_label') }}</a>
             <a class="btn btn--secondary btn--sm" href="{{ lroute('contact') }}">{{ __('site.nav.lets_talk') }} <x-arrow /></a>
         </div>
     </nav>

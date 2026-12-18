@@ -47,6 +47,10 @@
         <div class="footer-bottom">
             <span>&copy; {{ now()->year }} {{ __('site.legal_name') }} · {{ __('site.city_country') }}</span>
             <span>{{ __('site.tagline') }}</span>
+            <a href="{{ lroute('privacy') }}">{{ __('site.privacy.nav') }}</a>
+            @if (\App\Support\Analytics::enabled())
+                <button type="button" class="footer-link-btn" data-consent-open>{{ __('site.consent.settings') }}</button>
+            @endif
         </div>
     </div>
 </footer>
